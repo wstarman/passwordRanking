@@ -18,7 +18,7 @@ const percentage = computed(() => {
 // 載入排名資料
 onMounted(async () => {
     try {
-        const response = await fetch('/ranking.json')
+        const response = await fetch(`${import.meta.env.BASE_URL}ranking.json`)
         if (!response.ok) throw new Error('Failed to load ranking')
 
         ranking.value = await response.json()
