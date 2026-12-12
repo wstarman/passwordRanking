@@ -12,13 +12,13 @@ const total = computed(() => ranking.value.length)
 
 const percentage = computed(() => {
     if (rank.value === null || total.value === 0) return '0'
-    return ((rank.value / total.value) * 100).toFixed(6)
+    return ((rank.value / total.value) * 100).toFixed(4)
 })
 
 // 載入排名資料
 onMounted(async () => {
     try {
-        const response = await fetch(`${import.meta.env.BASE_URL}ranking.json`)
+        const response = await fetch(`${import.meta.env.BASE_URL}four-digits-ranking.json`)
         if (!response.ok) throw new Error('Failed to load ranking')
 
         ranking.value = await response.json()
@@ -49,7 +49,7 @@ function clearPassword() {
 
 // 查詢排名
 function search() {
-    if (password.value.length < 4 || password.value.length > 8) return
+    if (password.value.length != 4) return
     if (!loaded.value) return
 
     loading.value = true
@@ -84,7 +84,7 @@ function handleInput(event: Event) {
                 </button>
             </div>
 
-            <p class="hint">Enter a 4–8 digit password</p>
+            <p class="hint">Enter a 4 digit password</p>
 
             <!-- 九宮格鍵盤 -->
             <div class="keypad">
